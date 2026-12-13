@@ -1,0 +1,142 @@
+
+use("RetailAnalyticsDB");
+
+print("Starting data cleaning...");
+
+db.retail_transactions_raw.aggregate([
+    {
+        $addFields: {
+            InvoiceDate: {
+                $convert: {
+                    input: "$InvoiceDate",
+                    to: "date",
+                    onError: null,
+                    onNull: null
+                }
+            },
+            QuantityNumeric: {
+                $convert: {
+                    input: "$Quantity",
+                    to: "double",
+                    onError: null,
+                    onNull: null
+                }
+            },
+            UnitPriceNumeric: {
+                $convert: {
+                    input: "$UnitPrice",
+                    to: "double",
+                    onError: null,
+                    onNull: null
+                }
+            }
+        }
+    },
+    {
+        $addFields: {
+            TransactionType: {
+                $switch: {
+                    branches: [
+                        {
+                            case: {
+                                $regexMatch: {
+                                    input: {
+                                        $toString: "$InvoiceNo"
+                                    },
+                                    regex: "^C"
+                                }
+                            },
+                            then: "Cancellation"
+                        },
+                        {
+                            case: {
+                                $lt: ["$QuantityNumeric", 0]
+                            },
+                            then: "Return"
+                        }
+                    ],
+                    default: "Sale"
+                }
+            },
+            LineTotal: {
+                $multiply: [
+                    "$QuantityNumeric",
+                    "$UnitPriceNumeric"
+                ]
+            }
+        }
+    },
+    {
+        $addFields: {
+            CustomerStatus: {
+                $cond: [
+                    {
+                        $eq: [
+                            { $ifNull: ["$CustomerID", null] },
+                            null
+                        ]
+                    },
+                    "Missing Customer ID",
+                    "Identified Customer"
+                ]
+            },
+            DescriptionStatus: {
+                $cond: [
+                    {
+                        $eq: [
+                            { $ifNull: ["$Description", null] },
+                            null
+                        ]
+                    },
+                    "Missing Description",
+                    "Available Description"
+                ]
+            }
+        }
+    },
+    {
+        $addFields: {
+            DataQualityStatus: {
+                $switch: {
+                    branches: [
+                        {
+                            case: {
+                                $eq: ["$InvoiceDate", null]
+                            },
+                            then: "Invalid Date"
+                        },
+                        {
+                            case: {
+                                $eq: ["$QuantityNumeric", null]
+                            },
+                            then: "Invalid Quantity"
+                        },
+                        {
+                            case: {
+                                $eq: ["$UnitPriceNumeric", null]
+                            },
+                            then: "Invalid Unit Price"
+                        },
+                        {
+                            case: {
+                                $lt: ["$UnitPriceNumeric", 0]
+                            },
+                            then: "Negative Unit Price"
+                        }
+                    ],
+                    default: "Valid"
+                }
+            }
+        }
+    },
+    {
+        $merge: {
+            into: "retail_transactions_cleaned",
+            on: "_id",
+            whenMatched: "replace",
+            whenNotMatched: "insert"
+        }
+    }
+], { allowDiskUse: true });
+
+print("Data cleaning completed.");

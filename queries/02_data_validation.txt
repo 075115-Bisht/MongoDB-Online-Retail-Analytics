@@ -1,0 +1,194 @@
+
+// ASSIGNMENT 2
+// File: 02_data_validation.js
+// Database: RetailAnalyticsDB
+
+const database = db.getSiblingDB("RetailAnalyticsDB");
+const collection = database.getCollection("retail_transactions_raw");
+
+print("\n====================================");
+print("RETAIL DATA QUALITY ASSESSMENT");
+print("====================================");
+
+// 1. TOTAL RECORD COUNT
+print("\n1. TOTAL RECORDS");
+
+printjson({
+    totalRecords: collection.countDocuments({})
+});
+
+// 2. SAMPLE RECORDS
+print("\n2. SAMPLE RECORDS");
+
+printjson(
+    collection.find().limit(5).toArray()
+);
+
+// 3. FIELD DATA TYPES
+print("\n3. FIELD DATA TYPES");
+
+printjson(
+    collection.aggregate([
+        { $limit: 1 },
+        {
+            $project: {
+                InvoiceNo: { $type: "$InvoiceNo" },
+                StockCode: { $type: "$StockCode" },
+                Description: { $type: "$Description" },
+                Quantity: { $type: "$Quantity" },
+                InvoiceDate: { $type: "$InvoiceDate" },
+                UnitPrice: { $type: "$UnitPrice" },
+                CustomerID: { $type: "$CustomerID" },
+                Country: { $type: "$Country" }
+            }
+        }
+    ]).toArray()
+);
+
+// 4. MISSING CUSTOMER IDs
+print("\n4. MISSING CUSTOMER IDs");
+
+printjson({
+    missingCustomerIDs: collection.countDocuments({
+        $or: [
+            { CustomerID: null },
+            { CustomerID: { $exists: false } },
+            { CustomerID: "" }
+        ]
+    })
+});
+
+// 5. MISSING PRODUCT DESCRIPTIONS
+print("\n5. MISSING PRODUCT DESCRIPTIONS");
+
+printjson({
+    missingDescriptions: collection.countDocuments({
+        $or: [
+            { Description: null },
+            { Description: { $exists: false } },
+            { Description: "" }
+        ]
+    })
+});
+
+// 6. ZERO OR NEGATIVE QUANTITIES
+print("\n6. INVALID QUANTITIES");
+
+printjson({
+    zeroQuantities: collection.countDocuments({
+        Quantity: 0
+    }),
+
+    negativeQuantities: collection.countDocuments({
+        Quantity: { $lt: 0 }
+    })
+});
+
+// 7. ZERO OR NEGATIVE UNIT PRICES
+print("\n7. INVALID UNIT PRICES");
+
+printjson({
+    zeroPrices: collection.countDocuments({
+        UnitPrice: 0
+    }),
+
+    negativePrices: collection.countDocuments({
+        UnitPrice: { $lt: 0 }
+    })
+});
+
+// 8. CANCELLATION INVOICES
+print("\n8. CANCELLATION INVOICES");
+
+printjson({
+    cancellationInvoices: collection.countDocuments({
+        InvoiceNo: /^C/
+    })
+});
+
+// 9. DUPLICATE TRANSACTION LINES
+print("\n9. DUPLICATE TRANSACTION LINES");
+
+const duplicates = collection.aggregate([
+    {
+        $group: {
+            _id: {
+                InvoiceNo: "$InvoiceNo",
+                StockCode: "$StockCode",
+                Description: "$Description",
+                Quantity: "$Quantity",
+                InvoiceDate: "$InvoiceDate",
+                UnitPrice: "$UnitPrice",
+                CustomerID: "$CustomerID",
+                Country: "$Country"
+            },
+            occurrences: { $sum: 1 }
+        }
+    },
+    {
+        $match: {
+            occurrences: { $gt: 1 }
+        }
+    },
+    {
+        $count: "duplicateGroups"
+    }
+]).toArray();
+
+printjson(duplicates);
+
+// 10. DISTINCT COUNTRIES
+print("\n10. DISTINCT COUNTRIES");
+
+printjson({
+    distinctCountries: collection.distinct("Country").length
+});
+
+// 11. DATE FORMAT VALIDATION
+print("\n11. DATE FORMAT VALIDATION");
+
+printjson(
+    collection.aggregate([
+        {
+            $addFields: {
+                parsedDate: {
+                    $dateFromString: {
+                        dateString: "$InvoiceDate",
+                        format: "%m/%d/%Y %H:%M",
+                        onError: null,
+                        onNull: null
+                    }
+                }
+            }
+        },
+        {
+            $group: {
+                _id: null,
+                totalRecords: { $sum: 1 },
+                validDates: {
+                    $sum: {
+                        $cond: [
+                            { $ne: ["$parsedDate", null] },
+                            1,
+                            0
+                        ]
+                    }
+                },
+                invalidDates: {
+                    $sum: {
+                        $cond: [
+                            { $eq: ["$parsedDate", null] },
+                            1,
+                            0
+                        ]
+                    }
+                }
+            }
+        },
+        { $project: { _id: 0 } }
+    ]).toArray()
+);
+
+print("\n====================================");
+print("DATA QUALITY ASSESSMENT COMPLETED");
+print("====================================");

@@ -1,0 +1,38 @@
+use("RetailAnalyticsDB");
+
+print("PRODUCT AND MARKET PERFORMANCE ANALYSIS");
+
+db.retail_transactions_cleaned.aggregate([
+    {
+        $match: {
+            TransactionType: "Sale",
+            UnitPriceNumeric: { $gt: 0 },
+            QuantityNumeric: { $gt: 0 }
+        }
+    },
+    {
+        $group: {
+            _id: {
+                StockCode: "$StockCode",
+                Description: "$Description"
+            },
+            TotalQuantitySold: {
+                $sum: "$QuantityNumeric"
+            },
+            TotalRevenue: {
+                $sum: "$LineTotal"
+            },
+            NumberOfTransactions: {
+                $sum: 1
+            }
+        }
+    },
+    {
+        $sort: {
+            TotalRevenue: -1
+        }
+    },
+    {
+        $limit: 10
+    }
+])

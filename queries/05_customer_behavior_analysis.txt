@@ -1,0 +1,36 @@
+use("RetailAnalyticsDB");
+
+print("CUSTOMER PURCHASING BEHAVIOUR ANALYSIS");
+
+db.retail_transactions_cleaned.aggregate([
+    {
+        $match: {
+            CustomerStatus: "Identified Customer",
+            TransactionType: "Sale",
+            QuantityNumeric: { $gt: 0 },
+            UnitPriceNumeric: { $gt: 0 }
+        }
+    },
+    {
+        $group: {
+            _id: "$CustomerID",
+            TotalRevenue: { $sum: "$LineTotal" },
+            TotalQuantity: { $sum: "$QuantityNumeric" },
+            TotalPurchases: { $addToSet: "$InvoiceNo" }
+        }
+    },
+    {
+        $project: {
+            CustomerID: "$_id",
+            TotalRevenue: 1,
+            TotalQuantity: 1,
+            PurchaseFrequency: { $size: "$TotalPurchases" }
+        }
+    },
+    {
+        $sort: { TotalRevenue: -1 }
+    },
+    {
+        $limit: 10
+    }
+])

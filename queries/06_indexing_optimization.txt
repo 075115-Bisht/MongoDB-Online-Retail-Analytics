@@ -1,0 +1,9 @@
+use("RetailAnalyticsDB");
+
+print("INDEXING AND QUERY OPTIMIZATION");
+
+db.retail_transactions_cleaned.createIndex(
+    { CustomerID: 1 },
+    { name: "customer_id_index" }
+);
+
