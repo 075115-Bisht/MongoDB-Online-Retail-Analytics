@@ -1,0 +1,50 @@
+# 2. Dataset and Database Description
+
+## 2.1 Dataset Overview
+
+The project uses the UCI Online Retail dataset, which contains transactional data from a UK-based online retail business.
+
+The dataset covers transactions recorded between December 2010 and December 2011.
+
+| Attribute | Description |
+|---|---|
+| Dataset name | Online Retail |
+| Original file | Online_Retail.xlsx |
+| Working file | Online_Retail.csv |
+| Total records | 541,909 |
+| Database | RetailAnalyticsDB |
+| Raw collection | retail_transactions_raw |
+| Cleaned collection | retail_transactions_cleaned |
+
+## 2.2 Database Structure
+
+The project uses MongoDB, a NoSQL document-oriented database.
+
+The database is named `RetailAnalyticsDB`.
+
+The cleaned collection contains the original transaction fields along with additional fields created during data preparation.
+
+## 2.3 Important Dataset Attributes
+
+| Field | Description |
+|---|---|
+| InvoiceNo | Unique invoice number |
+| StockCode | Product identification code |
+| Description | Product description |
+| Quantity | Quantity purchased |
+| InvoiceDate | Date and time of transaction |
+| UnitPrice | Price per unit |
+| CustomerID | Customer identification number |
+| Country | Customer's country |
+
+## 2.4 Additional Processed Fields
+
+| Field | Purpose |
+|---|---|
+| QuantityNumeric | Numeric version of quantity |
+| UnitPriceNumeric | Numeric version of unit price |
+| TransactionType | Identifies sales, returns and cancellations |
+| LineTotal | Quantity multiplied by unit price |
+| CustomerStatus | Identifies whether customer ID is available |
+| DescriptionStatus | Identifies whether product description is available |
+| DataQualityStatus | Indicates data quality classification |

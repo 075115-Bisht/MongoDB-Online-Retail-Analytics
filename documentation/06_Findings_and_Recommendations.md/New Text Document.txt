@@ -1,0 +1,64 @@
+# 7. Findings, Business Recommendations and Conclusion
+
+## 7.1 Key Analytical Areas
+
+The project examined two major business areas:
+
+### Product and Market Performance
+
+- Product revenue ranking.
+- Country-wise revenue contribution.
+- Monthly revenue trends.
+- Product sales volume.
+
+### Customer Purchasing Behaviour
+
+- Top customers by revenue.
+- Customer purchase frequency.
+- Repeat versus one-time customers.
+- Average Order Value.
+- Customer spending segmentation.
+
+## 7.2 Business Recommendations
+
+### Recommendation 1: Focus on High-Revenue Products
+
+Management should monitor the products generating the highest revenue and ensure adequate inventory availability.
+
+### Recommendation 2: Strengthen High-Performing Markets
+
+Countries contributing strongly to revenue should receive continued marketing attention. Potential expansion markets should be evaluated using demand and revenue trends.
+
+### Recommendation 3: Use Monthly Sales Trends
+
+Historical monthly revenue patterns can support inventory planning, demand forecasting and promotional scheduling.
+
+### Recommendation 4: Develop Customer Loyalty Programmes
+
+Repeat customers should be encouraged through loyalty benefits, personalised offers and exclusive promotions.
+
+### Recommendation 5: Target One-Time Customers
+
+Customers who have purchased only once can be targeted through follow-up campaigns, product recommendations and incentives for repeat purchases.
+
+### Recommendation 6: Prioritise High-Value Customers
+
+High-spending customers can be offered personalised communication, loyalty rewards and improved customer service.
+
+## 7.3 Project Limitations
+
+1. The dataset covers a limited historical period from December 2010 to December 2011.
+2. Missing CustomerIDs prevent complete customer-level analysis.
+3. Product costs are unavailable, so profitability cannot be calculated.
+4. Customer segmentation thresholds were defined for this project.
+5. MongoDB Atlas storage limitations restricted additional indexing during the optimisation stage.
+
+## 7.4 Conclusion
+
+The project demonstrates how MongoDB can be used to process and analyse large retail transaction datasets.
+
+Through data cleaning, aggregation pipelines and business-oriented analysis, the project develops insights into product performance, geographical revenue distribution, sales trends and customer purchasing behaviour.
+
+The analysis provides a foundation for data-driven decisions in sales management, inventory planning, customer relationship management and marketing.
+
+The project also demonstrates practical experience with MongoDB Shell, document-oriented data management, aggregation operations and database performance considerations.

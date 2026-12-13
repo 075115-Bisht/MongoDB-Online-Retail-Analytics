@@ -1,0 +1,67 @@
+# 3. Data Cleaning and Preprocessing
+
+## 3.1 Introduction
+
+Data cleaning is an important stage of the project because raw transactional datasets may contain missing values, inconsistent data types, returns, cancellations and other data quality issues.
+
+The Online Retail dataset was processed using MongoDB aggregation pipelines. The original dataset contained 541,909 records. The cleaning process retained all records to preserve the complete transaction history.
+
+## 3.2 Data Quality Assessment
+
+The following issues were identified during the initial examination of the dataset:
+
+| Data quality check | Records identified |
+|---|---:|
+| Total records | 541,909 |
+| Missing Customer IDs | 135,080 |
+| Missing product descriptions | 1,454 |
+| Negative quantities | 10,624 |
+| Cancellation invoice numbers | 9,288 |
+| Invalid dates after automatic conversion | 0 |
+
+Note: Cancellation invoice numbers represent invoice-level counts, whereas the other checks represent transaction records. These figures should not be directly added together.
+
+## 3.3 Data Cleaning Operations
+
+The following operations were performed:
+
+### A. Date Conversion
+
+The InvoiceDate field was converted into MongoDB Date format using the `$convert` operator. This allows date-based aggregation and monthly sales analysis.
+
+### B. Numeric Conversion
+
+The Quantity and UnitPrice fields were converted into numeric values using `$convert`.
+
+Two additional fields were created:
+
+- QuantityNumeric
+- UnitPriceNumeric
+
+### C. Transaction Classification
+
+Transactions were classified into three categories:
+
+- Sale: Regular sales transactions.
+- Return: Transactions with negative quantities that are not cancellation invoices.
+- Cancellation: Transactions with invoice numbers beginning with the letter C.
+
+### D. Revenue Calculation
+
+A new field called LineTotal was created using:
+
+LineTotal = QuantityNumeric × UnitPriceNumeric
+
+This field is used to calculate transaction-level revenue.
+
+### E. Customer Identification
+
+The CustomerStatus field was created to distinguish records with an available CustomerID from records with a missing CustomerID.
+
+### F. Description Validation
+
+The DescriptionStatus field was created to identify records with missing product descriptions.
+
+### G. Data Quality Classification
+
+The DataQuality

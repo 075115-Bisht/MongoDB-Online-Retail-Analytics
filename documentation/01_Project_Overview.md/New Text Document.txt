@@ -1,0 +1,39 @@
+# Online Retail Data Analytics Using MongoDB
+
+## 1. Introduction
+
+The project focuses on analysing an online retail transaction dataset using MongoDB. The objective is to transform raw transactional data into meaningful business insights that can support management decision-making.
+
+The project uses MongoDB aggregation pipelines to clean, process, analyse and interpret retail transaction data. It focuses on two major business areas: product and market performance, and customer purchasing behaviour.
+
+## 2. Project Objectives
+
+1. Import and manage a large retail transaction dataset using MongoDB.
+2. Identify and address data quality issues.
+3. Analyse product performance based on revenue and sales volume.
+4. Evaluate country-wise revenue contribution and monthly sales trends.
+5. Understand customer spending patterns and purchasing frequency.
+6. Identify repeat customers and segment customers based on spending.
+7. Explore database indexing and query performance optimisation.
+
+## 3. Business Problems
+
+### Business Problem 1: Product and Market Performance Analysis
+
+**Business user:** Sales Manager
+
+The objective is to identify high-performing products, understand the contribution of different countries to overall revenue, and evaluate monthly sales trends.
+
+### Business Problem 2: Customer Purchasing Behaviour Analysis
+
+**Business user:** CRM Manager
+
+The objective is to understand customer purchasing frequency, identify high-value customers, compare repeat and one-time customers, and calculate average order value.
+
+## 4. Tools and Technologies
+
+- MongoDB Atlas
+- MongoDB Shell (mongosh)
+- MongoDB Aggregation Framework
+- Microsoft Excel
+- CSV dataset format

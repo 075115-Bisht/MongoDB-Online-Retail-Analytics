@@ -1,0 +1,107 @@
+# 5. Customer Purchasing Behaviour Analysis
+
+## 5.1 Business Problem
+
+The second business problem focuses on understanding customer purchasing behaviour. The analysis is intended for a CRM Manager who wants to identify valuable customers, understand purchase frequency and improve customer retention.
+
+## 5.2 Objectives
+
+1. Identify the top 10 customers based on revenue.
+2. Analyse customer purchase frequency.
+3. Compare repeat customers with one-time customers.
+4. Calculate Average Order Value (AOV).
+5. Segment customers according to spending.
+
+## 5.3 Analytical Approach
+
+MongoDB Aggregation Framework was used to group transactions by CustomerID and InvoiceNo.
+
+Records without identifiable CustomerIDs were excluded from customer-level analysis.
+
+The following operations were used:
+
+- `$match` to filter eligible sales.
+- `$group` to aggregate customer-level information.
+- `$addToSet` to identify unique invoices.
+- `$size` to calculate purchase frequency.
+- `$avg` to calculate average order value.
+- `$cond` and `$switch` to classify customer segments.
+
+## 5.4 Top Customers by Revenue
+
+Customers were ranked according to their total sales revenue.
+
+**Business significance:**
+
+- Identifies high-value customers.
+- Helps develop customer loyalty initiatives.
+- Supports personalised marketing strategies.
+
+*Insert Screenshot 20: Top 10 Customers by Revenue.*
+
+## 5.5 Customer Purchase Frequency
+
+Unique invoices were counted for each customer to determine purchasing frequency.
+
+**Business significance:**
+
+- Identifies frequent buyers.
+- Helps recognise loyal customers.
+- Supports targeted retention campaigns.
+
+*Insert Screenshot 21: Customer Purchase Frequency.*
+
+## 5.6 Repeat Customers versus One-Time Customers
+
+Customers were classified according to the number of unique invoices.
+
+- Repeat Customer: More than one unique invoice.
+- One-Time Customer: Only one unique invoice.
+
+**Business significance:**
+
+- Provides an indication of customer retention.
+- Helps identify opportunities for repeat purchases.
+- Supports customer engagement programmes.
+
+*Insert Screenshot 22: Repeat versus One-Time Customers.*
+
+## 5.7 Average Order Value
+
+Average Order Value was calculated by first aggregating revenue for each customer invoice and then calculating the average across orders.
+
+Formula:
+
+AOV = Total Revenue / Total Number of Orders
+
+**Business significance:**
+
+- Measures average spending per order.
+- Helps evaluate cross-selling and upselling opportunities.
+- Supports promotional pricing decisions.
+
+*Insert Screenshot 23: Average Order Value.*
+
+## 5.8 Customer Spending Segmentation
+
+Customers were classified into three spending categories:
+
+| Segment | Revenue threshold |
+|---|---:|
+| High Value | £5,000 or above |
+| Medium Value | £1,000–£4,999.99 |
+| Low Value | Below £1,000 |
+
+These are project-defined thresholds rather than industry-standard benchmarks.
+
+**Business significance:**
+
+- Helps prioritise high-value customers.
+- Enables differentiated marketing campaigns.
+- Supports customer relationship management strategies.
+
+*Insert Screenshot 24: Customer Spending Segments.*
+
+## 5.9 Overall Business Implications
+
+The analysis provides insights into customer value, purchasing frequency and order spending. The findings can help management design loyalty programmes, improve customer engagement and encourage repeat purchases.

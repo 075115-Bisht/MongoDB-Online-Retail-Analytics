@@ -1,0 +1,81 @@
+# 4. Product and Market Performance Analysis
+
+## 4.1 Business Problem
+
+The first business problem focuses on understanding product and market performance. The analysis is designed for a Sales Manager who needs to identify revenue-generating products, understand geographical sales distribution and monitor monthly revenue trends.
+
+## 4.2 Objectives
+
+1. Identify the top 10 products based on revenue.
+2. Analyse revenue contribution across different countries.
+3. Examine monthly revenue trends.
+4. Identify products with the highest sales volume.
+
+## 4.3 Analytical Approach
+
+MongoDB Aggregation Framework was used to perform the analysis.
+
+The following operations were applied:
+
+- `$match`: Filtered valid sales transactions.
+- `$group`: Aggregated revenue and quantity.
+- `$sum`: Calculated total revenue and quantity sold.
+- `$sort`: Ranked products and countries.
+- `$limit`: Retrieved the top-performing products and countries.
+- `$dateToString`: Grouped transactions by month.
+
+Only transactions classified as Sale, with positive quantities and positive unit prices, were included.
+
+## 4.4 Product Revenue Analysis
+
+The top 10 products were ranked according to total revenue.
+
+**Business significance:**
+
+- Helps identify the products contributing most to sales revenue.
+- Supports inventory planning and product availability decisions.
+- Helps management identify products that deserve greater promotional attention.
+
+*Insert Screenshot 16: Top 10 Products by Revenue.*
+
+## 4.5 Country-wise Revenue Analysis
+
+Revenue was aggregated by country to understand geographical sales performance.
+
+**Business significance:**
+
+- Identifies the strongest geographical markets.
+- Helps prioritise sales and marketing resources.
+- Supports decisions regarding market expansion.
+
+*Insert Screenshot 17: Country-wise Revenue.*
+
+## 4.6 Monthly Revenue Trend
+
+Monthly revenue was calculated to understand changes in sales performance over the dataset period.
+
+**Business significance:**
+
+- Helps identify seasonal sales patterns.
+- Supports monthly sales forecasting.
+- Assists management in planning promotional campaigns and inventory.
+
+*Insert Screenshot 18: Monthly Revenue Trend.*
+
+## 4.7 Product Quantity Analysis
+
+Products were ranked based on total quantities sold.
+
+**Business significance:**
+
+- Identifies high-demand products.
+- Supports stock replenishment decisions.
+- Helps distinguish high-volume products from high-revenue products.
+
+*Insert Screenshot 19: Top 10 Products by Quantity Sold.*
+
+## 4.8 Overall Business Implications
+
+The four analyses provide complementary views of product and market performance. Revenue rankings identify commercially important products, quantity rankings reveal demand, country-level analysis highlights geographical opportunities, and monthly trends provide insight into changes over time.
+
+Revenue should not be interpreted as profit because product acquisition costs and operating expenses are not available in the dataset.
